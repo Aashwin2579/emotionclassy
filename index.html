@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Listening Platform - Your Safe Space</title>
+    <style>
+        /* Design System CSS */
+        :root {
+          /* Primitive Color Tokens */
+          --color-white: rgba(255, 255, 255, 1);
+          --color-black: rgba(0, 0, 0, 1);
+          --color-cream-50: rgba(252, 252, 249, 1);
+          --color-cream-100: rgba(255, 255, 253, 1);
+          --color-gray-200: rgba(245, 245, 245, 1);
+          --color-gray-300: rgba(167, 169, 169, 1);
+          --color-gray-400: rgba(119, 124, 124, 1);
+          --color-slate-500: rgba(98, 108, 113, 1);
+          --color-brown-600: rgba(94, 82, 64, 1);
+          --color-charcoal-700: rgba(31, 33, 33, 1);
+          --color-charcoal-800: rgba(38, 40, 40, 1);
+          --color-slate-900: rgba(19, 52, 59, 1);
+          --color-teal-300: rgba(50, 184, 198, 1);
+          --color-teal-400: rgba(45, 166, 178, 1);
+          --color-teal-500: rgba(33, 128, 141, 1);
+          --color-teal-600: rgba(29, 116, 128, 1);
+          --color-teal-700: rgba(26, 104, 115, 1);
+          --color-teal-800: rgba(41, 150, 161, 1);
+          --color-red-400: rgba(255, 84, 89, 1);
+          --color-red-500: rgba(192, 21, 47, 1);
+          --color-orange-400: rgba(230, 129, 97, 1);
+          --color-orange-500: rgba(168, 75, 47, 1);
+
+          /* RGB versions for opacity control */
+          --color-brown-600-rgb: 94, 82, 64;
+          --color-teal-500-rgb: 33, 128, 141;
+          --color-slate-900-rgb: 19, 52, 59;
+          --color-slate-500-rgb: 98, 108, 113;
+          --color-red-500-rgb: 192, 21, 47;
+          --color-red-400-rgb: 255, 84, 89;
+          --color-orange-500-rgb: 168, 75, 47;
+          --color-orange-400-rgb: 230, 129, 97;
+
+          /* Background color tokens (Light Mode) */
+          --color-bg-1: rgba(59, 130, 246, 0.08);
+          --color-bg-2: rgba(245, 158, 11, 0.08);
+          --color-bg-3: rgba(34, 197, 94, 0.08);
+          --color-bg-4: rgba(239, 68, 68, 0.08);
+          --color-bg-5: rgba(147, 51, 234, 0.08);
+          --color-bg-6: rgba(249, 115, 22, 0.08);
+          --color-bg-7: rgba(236, 72, 153, 0.08);
+          --color-bg-8: rgba(6, 182, 212, 0.08);
+
+          /* Semantic Color Tokens (Light Mode) */
+          --color-background: var(--color-cream-50);
+          --color-surface: var(--color-cream-100);
+          --color-text: var(--color-slate-900);
+          --color-text-secondary: var(--color-slate-500);
+          --color-primary: var(--color-teal-500);
+          --color-primary-hover: var(--color-teal-600);
+          --color-primary-active: var(--color-teal-700);
+          --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+          --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+          --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+          --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+          --color-btn-primary-text: var(--color-cream-50);
+          --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+          --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+          --color-error: var(--color-red-500);
+          --color-success: var(--color-teal-500);
+          --color-warning: var(--color-orange-500);
+          --color-info: var(--color-slate-500);
+          --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+          /* Typography */
+          --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+          --font-size-xs: 11px;
+          --font-size-sm: 12px;
+          --font-size-base: 14px;
+          --font-size-md: 14px;
+          --font-size-lg: 16px;
+          --font-size-xl: 18px;
+          --font-size-2xl: 20px;
+          --font-size-3xl: 24px;
+          --font-size-4xl: 30px;
+          --font-weight-normal: 400;
+          --font-weight-medium: 500;
+          --font-weight-semibold: 550;
+          --font-weight-bold: 600;
+          --line-height-tight: 1.2;
+          --line-height-normal: 1.5;
+          --letter-spacing-tight: -0.01em;
+
+          /* Spacing */
+          --space-0: 0;
+          --space-1: 1px;
+          --space-2: 2px;
+          --space-4: 4px;
+          --space-6: 6px;
+          --space-8: 8px;
+          --space-10: 10px;
+          --space-12: 12px;
+          --space-16: 16px;
+          --space-20: 20px;
+          --space-24: 24px;
+          --space-32: 32px;
+
+          /* Border Radius */
+          --radius-sm: 6px;
+          --radius-base: 8px;
+          --radius-md: 10px;
+          --radius-lg: 12px;
+          --radius-full: 9999px;
+
+          /* Shadows */
+          --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+          --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+          --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+          --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+
+          /* Animation */
+          --duration-fast: 150ms;
+          --duration-normal: 250ms;
+          --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+          /* Layout */
+          --container-sm: 640px;
+          --container-md: 768px;
+          --container-lg: 1024px;
+          --container-xl: 1280px;
+        }
+
+        /* Base styles */
+        html {
+          font-size: var(--font-size-base);
+          font-family: var(--font-family-base);
+          line-height: var(--line-height-normal);
+          color: var(--color-text);
+          background-color: var(--color-background);
+          -webkit-font-smoothing: antialiased;
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          padding: 0;
+        }
+
+        *, *::before, *::after {
+          box-sizing: inherit;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+          margin: 0;
+          font-weight: var(--font-weight-semibold);
+          line-height: var(--line-height-tight);
+          color: var(--color-text);
+          letter-spacing: var(--letter-spacing-tight);
+        }
+
+        h1 { font-size: var(--font-size-4xl); }
+        h2 { font-size: var(--font-size-3xl); }
+        h3 { font-size: var(--font-size-2xl); }
+        h4 { font-size: var(--font-size-xl); }
+        h5 { font-size: var(--font-size-lg); }
+        h6 { font-size: var(--font-size-md); }
+
+        p {
+          margin: 0 0 var(--space-16) 0;
+        }
+
+        /* Buttons */
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: var(--space-8) var(--space-16);
+          border-radius: var(--radius-base);
+          font-size: var(--font-size-base);
+          font-weight: 500;
+          line-height: 1.5;
+          cursor: pointer;
+          transition: all var(--duration-normal) var(--ease-standard);
+          border: none;
+          text-decoration: none;
+        }
+
+        .btn--primary {
+          background: var(--color-primary);
+          color: var(--color-btn-primary-text);
+        }
+
+        .btn--primary:hover {
+          background: var(--color-primary-hover);
+        }
+
+        .btn--secondary {
+          background: var(--color-secondary);
+          color: var(--color-text);
+        }
+
+        .btn--secondary:hover {
+          background: var(--color-secondary-hover);
+        }
+
+        .btn--full-width {
+          width: 100%;
+        }
+
+        /* Form elements */
+        .form-control {
+          display: block;
+          width: 100%;
+          padding: var(--space-8) var(--space-12);
+          font-size: var(--font-size-md);
+          line-height: 1.5;
+          color: var(--color-text);
+          background-color: var(--color-surface);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-base);
+          transition: border-color var(--duration-fast) var(--ease-standard);
+        }
+
+        select.form-control {
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right var(--space-12) center;
+          background-size: 16px;
+          padding-right: var(--space-32);
+        }
+
+        .form-control:focus {
+          border-color: var(--color-primary);
+          outline: 2px solid var(--color-primary);
+        }
+
+        .form-label {
+          display: block;
+          margin-bottom: var(--space-8);
+          font-weight: var(--font-weight-medium);
+          font-size: var(--font-size-sm);
+        }
+
+        .form-group {
+          margin-bottom: var(--space-16);
+        }
+
+        /* Card component */
+        .card {
+          background-color: var(--color-surface);
+          border-radius: var(--radius-lg);
+          border: 1px solid var(--color-card-border);
+          box-shadow: var(--shadow-sm);
+          overflow: hidden;
+        }
+
+        .card__body {
+          padding: var(--space-16);
+        }
+
+        /* Container layout */
+        .container {
+          width: 100%;
+          margin-right: auto;
+          margin-left: auto;
+          padding-right: var(--space-16);
+          padding-left: var(--space-16);
+          max-width: var(--container-lg);
+        }
+
+        /* Utility classes */
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-8 { gap: var(--space-8); }
+        .gap-16 { gap: var(--space-16); }
+        .text-center { text-align: center; }
+        .hidden { display: none; }
+        .block { display: block; }
+
+        /* App-specific styles */
+        .app {
+          min-height: 100vh;
+          background: linear-gradient(135deg, var(--color-bg-1), var(--color-bg-3));
+        }
+
+        .page {
+          display: none;
+          padding: var(--space-24) 0;
+        }
+
+        .page.active {
+          display: block;
+        }
+
+        .hero {
+          text-align: center;
+          padding: var(--space-32) 0;
+          background: var(--color-bg-8);
+          border-radius: var(--radius-lg);
+          margin-bottom: var(--space-32);
+        }
+
+        .feature-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: var(--space-24);
+          margin-top: var(--space-32);
+        }
+
+        .feature-card {
+          padding: var(--space-24);
+          text-align: center;
+        }
+
+        .feature-icon {
+          font-size: var(--font-size-4xl);
+          margin-bottom: var(--space-16);
+        }
+
+        .nav-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: var(--space-16) 0;
+          border-bottom: 1px solid var(--color-border);
+          margin-bottom: var(--space-24);
+        }
+
+        .nav-buttons {
+          display: flex;
+          gap: var(--space-8);
+        }
+
+        .chat-container {
+          max-width: 600px;
+          margin: 0 auto;
+          background: var(--color-surface);
+          border-radius: var(--radius-lg);
+          padding: var(--space-16);
+          height: 400px;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .chat-messages {
+          flex: 1;
+          overflow-y: auto;
+          padding: var(--space-8);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-base);
+          margin-bottom: var(--space-12);
+          background: var(--color-background);
+        }
+
+        .message {
+          margin-bottom: var(--space-8);
+          padding: var(--space-8);
+          border-radius: var(--radius-base);
+        }
+
+        .message.user {
+          background: var(--color-primary);
+          color: var(--color-btn-primary-text);
+          margin-left: var(--space-32);
+        }
+
+        .message.bot {
+          background: var(--color-secondary);
+        }
+
+        .chat-input-container {
+          display: flex;
+          gap: var(--space-8);
+        }
+
+        .chat-input {
+          flex: 1;
+        }
+
+        .listener-card {
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-lg);
+          padding: var(--space-16);
+          margin-bottom: var(--space-16);
+        }
+
+        .availability {
+          display: inline-block;
+          padding: var(--space-4) var(--space-8);
+          border-radius: var(--radius-full);
+          font-size: var(--font-size-sm);
+          font-weight: var(--font-weight-medium);
+        }
+
+        .availability.available {
+          background: var(--color-bg-3);
+          color: var(--color-success);
+        }
+
+        .availability.busy {
+          background: var(--color-bg-4);
+          color: var(--color-error);
+        }
+
+        .emotion-indicator {
+          padding: var(--space-8) var(--space-12);
+          border-radius: var(--radius-base);
+          margin: var(--space-8) 0;
+          font-weight: var(--font-weight-medium);
+        }
+
+        .credits-display {
+          background: var(--color-bg-2);
+          padding: var(--space-8) var(--space-12);
+          border-radius: var(--radius-base);
+          font-weight: var(--font-weight-semibold);
+          color: var(--color-warning);
+        }
+
+        .room-list {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: var(--space-16);
+        }
+
+        .room-card {
+          padding: var(--space-16);
+          background: var(--color-bg-1);
+          border-radius: var(--radius-lg);
+          text-align: center;
+          cursor: pointer;
+          transition: transform var(--duration-fast) var(--ease-standard);
+        }
+
+        .room-card:hover {
+          transform: translateY(-2px);
+          box-shadow: var(--shadow-md);
+        }
+
+        @media (max-width: 768px) {
+          .nav-header {
+            flex-direction: column;
+            gap: var(--space-12);
+          }
+
+          .feature-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Landing Page -->
+        <div id="landing" class="page active">
+            <div class="container">
+                <div class="hero">
+                    <h1>🤝 Anonymous Listening Platform</h1>
+                    <p style="font-size: var(--font-size-lg); margin-top: var(--space-16); color: var(--color-text-secondary);">Your safe space for anonymous conversations and emotional support</p>
+                    <div style="margin-top: var(--space-24);">
+                        <button class="btn btn--primary" onclick="navigateTo('registration')">Get Started Anonymously</button>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="card feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>100% Anonymous</h3>
+                        <p>No personal information required. Your identity stays completely private.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">🎭</div>
+                        <h3>Pseudonym System</h3>
+                        <p>Choose from fun categories like Anime, Planets, or Cities for your anonymous identity.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>AI Emotion Detection</h3>
+                        <p>Our AI understands your emotions and provides personalized support and music recommendations.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Human Listeners</h3>
+                        <p>Connect with qualified listeners available 24/7 for meaningful conversations.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Community Rooms</h3>
+                        <p>Join profession-based and issue-specific chat rooms for peer support.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">🎵</div>
+                        <h3>Music Therapy</h3>
+                        <p>Get personalized song recommendations based on your current emotional state.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="registration" class="page">
+            <div class="container">
+                <div class="nav-header">
+                    <h2>Anonymous Registration</h2>
+                    <button class="btn btn--secondary" onclick="navigateTo('landing')">← Back</button>
+                </div>
+
+                <div class="card" style="max-width: 500px; margin: 0 auto;">
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Your Anonymous ID (Auto-generated)</label>
+                            <input type="text" class="form-control" id="userId" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Choose Pseudonym Category</label>
+                            <select class="form-control" id="pseudonymCategory" onchange="updatePseudonyms()">
+                                <option value="">Select a category</option>
+                                <option value="anime">Anime Characters</option>
+                                <option value="planets">Planets &amp; Stars</option>
+                                <option value="cities">Cities</option>
+                                <option value="countries">Countries &amp; Symbols</option>
+                                <option value="food">Food Items</option>
+                                <option value="objects">Natural Objects</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="pseudonymGroup" style="display: none;">
+                            <label class="form-label">Choose Your Pseudonym</label>
+                            <select class="form-control" id="pseudonym">
+                                <option value="">Select a pseudonym</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Age</label>
+                            <input type="number" class="form-control" id="age" min="13" max="100" placeholder="Your age">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Preferred Languages</label>
+                            <select class="form-control" id="language" multiple size="5">
+                                <option value="English">English</option>
+                                <option value="Hindi">Hindi</option>
+                                <option value="Spanish">Spanish</option>
+                                <option value="French">French</option>
+                                <option value="German">German</option>
+                                <option value="Japanese">Japanese</option>
+                                <option value="Korean">Korean</option>
+                                <option value="Tamil">Tamil</option>
+                                <option value="Telugu">Telugu</option>
+                                <option value="Bengali">Bengali</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">User Category</label>
+                            <select class="form-control" id="userCategory">
+                                <option value="">Select your category</option>
+                                <option value="Student">Student</option>
+                                <option value="Professional">Professional</option>
+                                <option value="Retired">Retired</option>
+                                <option value="Homemaker">Homemaker</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn--primary btn--full-width" onclick="completeRegistration()">Complete Registration</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Issue Identification Page -->
+        <div id="issues" class="page">
+            <div class="container">
+                <div class="nav-header">
+                    <h2>What brings you here today?</h2>
+                    <div class="nav-buttons">
+                        <div class="credits-display" id="creditsDisplay">Credits: 0</div>
+                        <button class="btn btn--secondary" onclick="navigateTo('dashboard')">Dashboard</button>
+                    </div>
+                </div>
+
+                <div class="card" style="max-width: 600px; margin: 0 auto;">
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Primary Issue Category</label>
+                            <select class="form-control" id="issueCategory">
+                                <option value="">Select your main concern</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current Emotional State (Optional)</label>
+                            <select class="form-control" id="emotionalState">
+                                <option value="">How are you feeling?</option>
+                                <option value="Anxious">Anxious</option>
+                                <option value="Depressed">Depressed</option>
+                                <option value="Angry">Angry</option>
+                                <option value="Confused">Confused</option>
+                                <option value="Overwhelmed">Overwhelmed</option>
+                                <option value="Stressed">Stressed</option>
+                                <option value="Lonely">Lonely</option>
+                                <option value="Hopeful">Hopeful</option>
+                                <option value="Neutral">Neutral</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tell us more (This helps our AI understand you better)</label>
+                            <textarea class="form-control" id="issueDescription" rows="4" placeholder="Share as much or as little as you're comfortable with..."></textarea>
+                        </div>
+
+                        <div id="emotionAnalysis" class="emotion-indicator" style="display: none;"></div>
+
+                        <div class="flex gap-8">
+                            <button class="btn btn--primary" onclick="analyzeEmotion()">Analyze My Emotion</button>
+                            <button class="btn btn--secondary" onclick="navigateTo('matching')">Find Support</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Listener Matching Page -->
+        <div id="matching" class="page">
+            <div class="container">
+                <div class="nav-header">
+                    <h2>Available Listeners</h2>
+                    <div class="nav-buttons">
+                        <div class="credits-display" id="creditsDisplay2">Credits: 0</div>
+                        <button class="btn btn--secondary" onclick="navigateTo('ai-support')">AI Support</button>
+                        <button class="btn btn--secondary" onclick="navigateTo('dashboard')">Dashboard</button>
+                    </div>
+                </div>
+
+                <div id="listenersList"></div>
+            </div>
+        </div>
+
+        <!-- AI Bot Support Page -->
+        <div id="ai-support" class="page">
+            <div class="container">
+                <div class="nav-header">
+                    <h2>AI Support Bots</h2>
+                    <button class="btn btn--secondary" onclick="navigateTo('matching')">Human Listeners</button>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="card feature-card" onclick="startAIChat('anxiety')">
+                        <div class="feature-icon">😌</div>
+                        <h4>Anxiety Relief Bot</h4>
+                        <p>Breathing exercises, grounding techniques</p>
+                    </div>
+                    <div class="card feature-card" onclick="startAIChat('career')">
+                        <div class="feature-icon">💼</div>
+                        <h4>Career Counselor Bot</h4>
+                        <p>Resume tips, interview prep, career paths</p>
+                    </div>
+                    <div class="card feature-card" onclick="startAIChat('relationship')">
+                        <div class="feature-icon">💕</div>
+                        <h4>Relationship Advisor Bot</h4>
+                        <p>Communication tips, conflict resolution</p>
+                    </div>
+                    <div class="card feature-card" onclick="startAIChat('student')">
+                        <div class="feature-icon">📚</div>
+                        <h4>Student Support Bot</h4>
+                        <p>Study techniques, exam stress management</p>
+                    </div>
+                    <div class="card feature-card" onclick="startAIChat('motivation')">
+                        <div class="feature-icon">🚀</div>
+                        <h4>Motivation Coach Bot</h4>
+                        <p>Goal setting, productivity tips</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Chat Interface -->
+        <div id="ai-chat" class="page">
+            <div class="container">
+                <div class="nav-header">
+                    <h2 id="currentBotName">AI Support Chat</h2>
+                    <button class="btn btn--secondary" onclick="navigateTo('ai-support')">← Back to Bots</button>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-messages" id="aiChatMessages"></div>
+                    <div class="chat-input-container">
+                        <input type="text" class="form-control chat-input" id="aiChatInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendAIMessage()">
+                        <button class="btn btn--primary" onclick="sendAIMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Chat Page -->
+        <div id="community" class="page">
+            <div class="container">
+                <div class="nav-header">
+                    <h2>Community Chat Rooms</h2>
+                    <button class="btn btn--secondary" onclick="navigateTo('dashboard')">Dashboard</button>
+                </div>
+
+                <h3>Profession-Based Rooms</h3>
+                <div class="room-list" id="professionRooms"></div>
+
+                <h3 style="margin-top: var(--space-32);">Issue-Based Rooms</h3>
+                <div class="room-list" id="issueRooms"></div>
+            </div>
+        </div>
+
+        <!-- Credits & Pricing Page -->
+        <div id="credits" class="page">
+            <div class="container">
+                <div class="nav-header">
+                    <h2>Credits &amp; Pricing</h2>
+                    <div class="nav-buttons">
+                        <div class="credits-display" id="creditsDisplay3">Credits: 0</div>
+                        <button class="btn btn--secondary" onclick="navigateTo('dashboard')">Dashboard</button>
+                    </div>
+                </div>
+
+                <div class="feature-grid" id="creditPackages"></div>
+
+                <div class="card" style="margin-top: var(--space-32);">
+                    <div class="card__body">
+                        <h3>Pricing Structure</h3>
+                        <ul>
+                            <li>First 5 minutes: 75 credits</li>
+                            <li>Additional 5-minute blocks: 50 credits</li>
+                            <li>Virtual companion (hourly): 1000 credits</li>
+                            <li>VIP sessions: 2500 credits minimum</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page">
+            <div class="container">
+                <div class="nav-header">
+                    <h2>Welcome, <span id="dashboardPseudonym">Anonymous</span></h2>
+                    <div class="nav-buttons">
+                        <div class="credits-display" id="creditsDisplay4">Credits: 0</div>
+                        <button class="btn btn--secondary" onclick="navigateTo('credits')">Buy Credits</button>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="card feature-card" onclick="navigateTo('issues')">
+                        <div class="feature-icon">💭</div>
+                        <h4>Start New Session</h4>
+                        <p>Share what's on your mind</p>
+                    </div>
+                    <div class="card feature-card" onclick="navigateTo('matching')">
+                        <div class="feature-icon">👥</div>
+                        <h4>Find Listeners</h4>
+                        <p>Connect with qualified supporters</p>
+                    </div>
+                    <div class="card feature-card" onclick="navigateTo('ai-support')">
+                        <div class="feature-icon">🤖</div>
+                        <h4>AI Support</h4>
+                        <p>Chat with specialized bots</p>
+                    </div>
+                    <div class="card feature-card" onclick="navigateTo('community')">
+                        <div class="feature-icon">💬</div>
+                        <h4>Community Rooms</h4>
+                        <p>Join group conversations</p>
+                    </div>
+                    <div class="card feature-card" onclick="showStats()">
+                        <div class="feature-icon">📊</div>
+                        <h4>My Stats</h4>
+                        <p>View your progress</p>
+                    </div>
+                    <div class="card feature-card" onclick="showResources()">
+                        <div class="feature-icon">📚</div>
+                        <h4>Resources</h4>
+                        <p>Educational materials</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Session Interface -->
+        <div id="session" class="page">
+            <div class="container">
+                <div class="nav-header">
+                    <h2>Session with <span id="sessionListenerName">Listener</span></h2>
+                    <div class="nav-buttons">
+                        <div class="credits-display" id="sessionCredits">Credits: 0</div>
+                        <div id="sessionTimer" style="background: var(--color-bg-4); padding: var(--space-8) var(--space-12); border-radius: var(--radius-base); font-weight: var(--font-weight-semibold);">05:00</div>
+                        <button class="btn btn--secondary" onclick="endSession()">End Session</button>
+                    </div>
+                </div>
+
+                <div class="chat-container" style="height: 500px;">
+                    <div class="chat-messages" id="sessionMessages"></div>
+                    <div class="chat-input-container">
+                        <input type="text" class="form-control chat-input" id="sessionInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendSessionMessage()">
+                        <button class="btn btn--primary" onclick="sendSessionMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application data
+        const emotionResponses = {
+            sadness: { message: "💙 I sense you're feeling down.", icon: "😔", advice: "It's okay not to be okay. Remember, every setback is a setup for a comeback. Be kind to yourself.", color: "#ADD8E6" },
+            fear: { message: "⚠️ It seems you're feeling worried or scared.", icon: "😟", advice: "The cave you fear to enter holds the treasure you seek. Take courage.", color: "#FFCCCB" },
+            joy: { message: "😊 That's wonderful! You seem happy!", icon: "😄", advice: "The most wasted of all days is one without laughter. Keep smiling!", color: "#90EE90" },
+            anger: { message: "😠 I detect feelings of frustration or anger.", icon: "😡", advice: "For every minute you remain angry, you give up sixty seconds of peace of mind. Let it go.", color: "#FFA07A" },
+            love: { message: "💖 You're feeling love! That's beautiful.", icon: "😍", advice: "The only way to do great work is to love what you do. Cherish those you love.", color: "#FFB6C1" },
+            surprise: { message: "😮 Something unexpected happened!", icon: "😲", advice: "Expect the unexpected, and whenever possible, be the unexpected. Embrace the novelty!", color: "#FAF0E6" },
+            neutral: { message: "😶 You seem to be in a neutral state.", icon: "😐", advice: "In the middle of movement and chaos, keep stillness inside of you. Find your center.", color: "#D3D3D3" }
+        };
+
+        const songRecommendations = {
+            sadness: [
+                { title: "Gloomy Sunday", artist: "Billie Holiday", link: "https://www.youtube.com/watch?v=4SK0fqEH6gY" },
+                { title: "Hurt", artist: "Johnny Cash", link: "https://www.youtube.com/watch?v=y8EHXf0b1YI" },
+                { title: "Someone Like You", artist: "Adele", link: "https://www.youtube.com/watch?v=xGPeNN9S0Fg" }
+            ],
+            joy: [
+                { title: "Happy", artist: "Pharrell Williams", link: "https://www.youtube.com/watch?v=ZbZSe6N_CkY" },
+                { title: "Walking on Sunshine", artist: "Katrina & The Waves", link: "https://www.youtube.com/watch?v=iPUmE-tne5U" },
+                { title: "September", artist: "Earth, Wind & Fire", link: "https://www.youtube.com/watch?v=Gs069dNDdQY" }
+            ],
+            anger: [
+                { title: "Killing in the Name", artist: "Rage Against the Machine", link: "https://www.youtube.com/watch?v=bWXazVhlyxQ" },
+                { title: "Break Stuff", artist: "Limp Bizkit", link: "https://www.youtube.com/watch?v=ZpUYjpkg9KY" }
+            ],
+            fear: [
+                { title: "Thriller", artist: "Michael Jackson", link: "https://www.youtube.com/watch?v=sOnqJvDwiLam" },
+                { title: "Running Up That Hill", artist: "Kate Bush", link: "https://www.youtube.com/watch?v=wp43OdtAAkM" }
+            ]
+        };
+
+        const pseudonymCategories = {
+            anime: ["Naruto", "Goku", "Luffy", "Eren", "Sasuke", "Vegeta", "Ichigo", "Natsu", "Edward", "Alphonse"],
+            planets: ["Jupiter", "Orion", "Sirius", "Venus", "Mars", "Saturn", "Mercury", "Neptune", "Pluto", "Andromeda"],
+            cities: ["Tokyo", "Paris", "Mumbai", "Berlin", "Sydney", "Cairo", "London", "Rio", "Seoul", "Bangkok"],
+            countries: ["Sakura", "Maple", "Eagle", "Dragon", "Lion", "Tiger", "Phoenix", "Wolf", "Bear", "Falcon"],
+            food: ["Mochi", "Croissant", "Biryani", "Sushi", "Pasta", "Tacos", "Ramen", "Pizza", "Curry", "Chocolate"],
+            objects: ["Phoenix", "Thunder", "Ocean", "Mountain", "River", "Forest", "Storm", "Rainbow", "Crystal", "Diamond"]
+        };
+
+        const studentIssues = ["Teacher relationships/conflicts", "School/college environment issues", "Peer bullying/harassment", "Parental pressure/conflicts", "Romantic relationship problems", "Gender identity/sexuality concerns", "Academic stress/performance anxiety", "Career confusion", "Mental health support", "Just need someone to talk to"];
+        const professionalIssues = ["Workplace stress/conflict", "Career transitions", "Work-life balance", "Imposter syndrome", "Leadership challenges", "Relationship issues", "Financial stress", "Mental health support", "Loneliness/isolation", "Just need someone to talk to"];
+
+        const sampleListeners = [
+            { pseudonym: "Ocean", age_bracket: "24-26", qualifications: ["Psychology Graduate", "Peer Counselor"], languages: ["English", "Hindi"], rating: 4.8, specialties: ["Anxiety", "Depression", "Academic Stress"], availability: "Available Now" },
+            { pseudonym: "Phoenix", age_bracket: "27-29", qualifications: ["Licensed Therapist", "Career Counselor"], languages: ["English", "Spanish"], rating: 4.9, specialties: ["Career Issues", "Relationships", "Life Transitions"], availability: "Available in 30 mins" },
+            { pseudonym: "Maple", age_bracket: "30-32", qualifications: ["Social Worker", "Trauma Specialist"], languages: ["English", "French", "Hindi"], rating: 4.7, specialties: ["Trauma", "Family Issues", "Mental Health"], availability: "Available Now" }
+        ];
+
+        const creditPackages = [
+            { credits: 100, price: 100, bonus: 0 },
+            { credits: 250, price: 240, bonus: 10 },
+            { credits: 500, price: 475, bonus: 25 },
+            { credits: 1000, price: 900, bonus: 100 },
+            { credits: 2500, price: 2250, bonus: 250 },
+            { credits: 5000, price: 4500, bonus: 500 }
+        ];
+
+        const communityRooms = {
+            profession: ["Students", "IT Professionals", "Healthcare Workers", "Teachers", "Artists & Creatives", "Business Professionals"],
+            issue: ["Anxiety Support", "Relationship Advice", "Career Confusion", "Academic Stress", "Mental Health", "General Chat"]
+        };
+
+        // User session data
+        let currentUser = {
+            id: '',
+            pseudonym: '',
+            age: '',
+            languages: [],
+            category: '',
+            credits: 500
+        };
+
+        let currentBot = '';
+        let sessionTimer = null;
+        let sessionTime = 300; // 5 minutes in seconds
+
+        // Navigation function
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update credits display
+            document.querySelectorAll('[id^="creditsDisplay"]').forEach(el => {
+                el.textContent = `Credits: ${currentUser.credits}`;
+            });
+
+            // Load page-specific content
+            if (pageId === 'registration') {
+                generateUserId();
+            } else if (pageId === 'issues') {
+                loadIssueCategories();
+            } else if (pageId === 'matching') {
+                loadListeners();
+            } else if (pageId === 'community') {
+                loadCommunityRooms();
+            } else if (pageId === 'credits') {
+                loadCreditPackages();
+            } else if (pageId === 'dashboard') {
+                document.getElementById('dashboardPseudonym').textContent = currentUser.pseudonym || 'Anonymous';
+            }
+        }
+
+        // Registration functions
+        function generateUserId() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let id = 'USER-';
+            for (let i = 0; i < 8; i++) {
+                id += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('userId').value = id;
+            currentUser.id = id;
+        }
+
+        function updatePseudonyms() {
+            const category = document.getElementById('pseudonymCategory').value;
+            const pseudonymSelect = document.getElementById('pseudonym');
+            const pseudonymGroup = document.getElementById('pseudonymGroup');
+            
+            if (category) {
+                pseudonymGroup.style.display = 'block';
+                pseudonymSelect.innerHTML = '<option value="">Select a pseudonym</option>';
+                pseudonymCategories[category].forEach(name => {
+                    pseudonymSelect.innerHTML += `<option value="${name}">${name}</option>`;
+                });
+            } else {
+                pseudonymGroup.style.display = 'none';
+            }
+        }
+
+        function completeRegistration() {
+            const pseudonym = document.getElementById('pseudonym').value;
+            const age = document.getElementById('age').value;
+            const languages = Array.from(document.getElementById('language').selectedOptions).map(o => o.value);
+            const category = document.getElementById('userCategory').value;
+
+            if (!pseudonym || !age || !category || languages.length === 0) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            currentUser.pseudonym = pseudonym;
+            currentUser.age = age;
+            currentUser.languages = languages;
+            currentUser.category = category;
+
+            navigateTo('dashboard');
+        }
+
+        // Issue identification functions
+        function loadIssueCategories() {
+            const select = document.getElementById('issueCategory');
+            const issues = currentUser.category === 'Student' ? studentIssues : professionalIssues;
+            
+            select.innerHTML = '<option value="">Select your main concern</option>';
+            issues.forEach(issue => {
+                select.innerHTML += `<option value="${issue}">${issue}</option>`;
+            });
+        }
+
+        function analyzeEmotion() {
+            const text = document.getElementById('issueDescription').value.toLowerCase();
+            const analysisDiv = document.getElementById('emotionAnalysis');
+            
+            if (!text.trim()) {
+                alert('Please describe your situation first.');
+                return;
+            }
+
+            // Simple emotion detection based on keywords
+            let detectedEmotion = 'neutral';
+            
+            if (text.includes('sad') || text.includes('depressed') || text.includes('down') || text.includes('crying')) {
+                detectedEmotion = 'sadness';
+            } else if (text.includes('angry') || text.includes('mad') || text.includes('frustrated') || text.includes('annoyed')) {
+                detectedEmotion = 'anger';
+            } else if (text.includes('scared') || text.includes('afraid') || text.includes('worried') || text.includes('anxious')) {
+                detectedEmotion = 'fear';
+            } else if (text.includes('happy') || text.includes('excited') || text.includes('joy') || text.includes('great')) {
+                detectedEmotion = 'joy';
+            } else if (text.includes('love') || text.includes('romantic') || text.includes('relationship')) {
+                detectedEmotion = 'love';
+            } else if (text.includes('surprised') || text.includes('unexpected') || text.includes('shocked')) {
+                detectedEmotion = 'surprise';
+            }
+
+            const response = emotionResponses[detectedEmotion];
+            analysisDiv.innerHTML = `
+                <div style="background-color: ${response.color}; padding: var(--space-12); border-radius: var(--radius-base);">
+                    <div style="font-size: var(--font-size-lg); margin-bottom: var(--space-8);">Emotion Detected: ${response.icon} ${detectedEmotion.charAt(0).toUpperCase() + detectedEmotion.slice(1)}</div>
+                    <div style="margin-bottom: var(--space-8);">${response.message}</div>
+                    <div style="font-style: italic;">${response.advice}</div>
+                    ${songRecommendations[detectedEmotion] ? `
+                        <div style="margin-top: var(--space-12);">
+                            <strong>Recommended songs:</strong>
+                            <ul style="margin: var(--space-4) 0;">
+                                ${songRecommendations[detectedEmotion].map(song => 
+                                    `<li><a href="${song.link}" target="_blank">${song.title} - ${song.artist}</a></li>`
+                                ).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            analysisDiv.style.display = 'block';
+        }
+
+        // Listener matching functions
+        function loadListeners() {
+            const container = document.getElementById('listenersList');
+            container.innerHTML = '';
+            
+            sampleListeners.forEach(listener => {
+                const card = document.createElement('div');
+                card.className = 'listener-card';
+                card.innerHTML = `
+                    <div class="flex justify-between items-center" style="margin-bottom: var(--space-12);">
+                        <h4>${listener.pseudonym}</h4>
+                        <span class="availability ${listener.availability.includes('Now') ? 'available' : 'busy'}">
+                            ${listener.availability}
+                        </span>
+                    </div>
+                    <div style="margin-bottom: var(--space-8);"><strong>Age:</strong> ${listener.age_bracket}</div>
+                    <div style="margin-bottom: var(--space-8);"><strong>Languages:</strong> ${listener.languages.join(', ')}</div>
+                    <div style="margin-bottom: var(--space-8);"><strong>Qualifications:</strong> ${listener.qualifications.join(', ')}</div>
+                    <div style="margin-bottom: var(--space-8);"><strong>Specialties:</strong> ${listener.specialties.join(', ')}</div>
+                    <div style="margin-bottom: var(--space-12);"><strong>Rating:</strong> ⭐ ${listener.rating}/5.0</div>
+                    <button class="btn btn--primary" onclick="bookSession('${listener.pseudonym}')">Book Session (75 credits)</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function bookSession(listenerName) {
+            if (currentUser.credits < 75) {
+                alert('Insufficient credits. Please purchase more credits first.');
+                navigateTo('credits');
+                return;
+            }
+            
+            currentUser.credits -= 75;
+            document.getElementById('sessionListenerName').textContent = listenerName;
+            document.getElementById('sessionCredits').textContent = `Credits: ${currentUser.credits}`;
+            
+            // Initialize session
+            document.getElementById('sessionMessages').innerHTML = `
+                <div class="message bot">Hello! I'm ${listenerName}. I'm here to listen and support you. What would you like to talk about today?</div>
+            `;
+            
+            startSessionTimer();
+            navigateTo('session');
+        }
+
+        // AI Support functions
+        function startAIChat(botType) {
+            currentBot = botType;
+            const botNames = {
+                anxiety: 'Anxiety Relief Bot',
+                career: 'Career Counselor Bot',
+                relationship: 'Relationship Advisor Bot',
+                student: 'Student Support Bot',
+                motivation: 'Motivation Coach Bot'
+            };
+            
+            document.getElementById('currentBotName').textContent = botNames[botType];
+            document.getElementById('aiChatMessages').innerHTML = `
+                <div class="message bot">Hello! I'm your ${botNames[botType]}. I'm here to help you with ${botType}-related concerns. How can I support you today?</div>
+            `;
+            
+            navigateTo('ai-chat');
+        }
+
+        function sendAIMessage() {
+            const input = document.getElementById('aiChatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const messagesDiv = document.getElementById('aiChatMessages');
+            messagesDiv.innerHTML += `<div class="message user">${message}</div>`;
+            
+            // Simple AI response based on bot type and emotion analysis
+            setTimeout(() => {
+                const response = generateAIResponse(message, currentBot);
+                messagesDiv.innerHTML += `<div class="message bot">${response}</div>`;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1000);
+            
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function generateAIResponse(message, botType) {
+            const responses = {
+                anxiety: [
+                    "Let's try some breathing exercises. Breathe in for 4 counts, hold for 4, and out for 4. Repeat this 3 times.",
+                    "Grounding technique: Name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, and 1 you can taste.",
+                    "Remember, anxiety is temporary. You've gotten through difficult times before, and you can do it again."
+                ],
+                career: [
+                    "Career transitions are challenging but they're also opportunities for growth. What specific aspect concerns you most?",
+                    "Let's break down your career goals into smaller, manageable steps. What's one small action you could take today?",
+                    "Your skills are transferable. Let's identify your core strengths and see how they apply to new opportunities."
+                ],
+                relationship: [
+                    "Communication is key in relationships. Have you tried expressing your feelings using 'I' statements instead of 'you' statements?",
+                    "Healthy boundaries are important. It's okay to prioritize your own well-being while caring for others.",
+                    "Conflict is normal in relationships. The goal isn't to avoid it but to handle it constructively."
+                ],
+                student: [
+                    "Study stress is common. Try the Pomodoro Technique: 25 minutes focused study, then 5-minute break.",
+                    "Academic pressure can feel overwhelming. Remember that grades don't define your worth as a person.",
+                    "Breaking large assignments into smaller tasks can make them feel more manageable. What's one small step you can take today?"
+                ],
+                motivation: [
+                    "Goals are dreams with deadlines. Let's make your goals SMART: Specific, Measurable, Achievable, Relevant, and Time-bound.",
+                    "Progress, not perfection, is what matters. Celebrate small wins along the way.",
+                    "What would you do if you knew you couldn't fail? Sometimes we need to think beyond our current limitations."
+                ]
+            };
+            
+            const botResponses = responses[botType] || ["That's interesting. Can you tell me more about how you're feeling?"];
+            return botResponses[Math.floor(Math.random() * botResponses.length)];
+        }
+
+        // Session functions
+        function startSessionTimer() {
+            sessionTime = 300; // Reset to 5 minutes
+            sessionTimer = setInterval(() => {
+                sessionTime--;
+                const minutes = Math.floor(sessionTime / 60);
+                const seconds = sessionTime % 60;
+                document.getElementById('sessionTimer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    
+                if (sessionTime <= 0) {
+                    clearInterval(sessionTimer);
+                    extendSessionPrompt();
+                }
+            }, 1000);
+        }
+
+        function extendSessionPrompt() {
+            const extend = confirm('Your 5-minute session is ending. Would you like to extend for another 5 minutes? (50 credits)');
+            if (extend && currentUser.credits >= 50) {
+                currentUser.credits -= 50;
+                document.getElementById('sessionCredits').textContent = `Credits: ${currentUser.credits}`;
+                sessionTime = 300;
+                startSessionTimer();
+            } else {
+                endSession();
+            }
+        }
+
+        function sendSessionMessage() {
+            const input = document.getElementById('sessionInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const messagesDiv = document.getElementById('sessionMessages');
+            messagesDiv.innerHTML += `<div class="message user">${message}</div>`;
+            
+            // Simulate listener response
+            setTimeout(() => {
+                const responses = [
+                    "I hear you. That sounds really challenging. Can you tell me more about how that makes you feel?",
+                    "Thank you for sharing that with me. You're very brave for opening up about this.",
+                    "It sounds like you're going through a lot. Remember that your feelings are valid.",
+                    "I'm here to listen. Take your time - there's no pressure to say anything you're not comfortable with.",
+                    "That must be difficult to deal with. What kind of support do you think would help you most right now?"
+                ];
+                const response = responses[Math.floor(Math.random() * responses.length)];
+                messagesDiv.innerHTML += `<div class="message bot">${response}</div>`;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1500);
+            
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function endSession() {
+            if (sessionTimer) {
+                clearInterval(sessionTimer);
+                sessionTimer = null;
+            }
+            alert('Session ended. Thank you for using our platform!');
+            navigateTo('dashboard');
+        }
+
+        // Community functions
+        function loadCommunityRooms() {
+            const professionDiv = document.getElementById('professionRooms');
+            const issueDiv = document.getElementById('issueRooms');
+            
+            professionDiv.innerHTML = '';
+            issueDiv.innerHTML = '';
+            
+            communityRooms.profession.forEach(room => {
+                const card = document.createElement('div');
+                card.className = 'room-card';
+                card.innerHTML = `<h4>${room}</h4><p>Join professionals in ${room.toLowerCase()}</p>`;
+                card.onclick = () => joinRoom(room);
+                professionDiv.appendChild(card);
+            });
+            
+            communityRooms.issue.forEach(room => {
+                const card = document.createElement('div');
+                card.className = 'room-card';
+                card.innerHTML = `<h4>${room}</h4><p>Connect with others facing similar challenges</p>`;
+                card.onclick = () => joinRoom(room);
+                issueDiv.appendChild(card);
+            });
+        }
+
+        function joinRoom(roomName) {
+            alert(`Joining ${roomName} room... (This would open the chat interface in a full implementation)`);
+        }
+
+        // Credits functions
+        function loadCreditPackages() {
+            const container = document.getElementById('creditPackages');
+            container.innerHTML = '';
+            
+            creditPackages.forEach(pkg => {
+                const card = document.createElement('div');
+                card.className = 'card feature-card';
+                card.innerHTML = `
+                    <div class="feature-icon">💰</div>
+                    <h4>${pkg.credits} Credits</h4>
+                    <p>Price: ₹${pkg.price}</p>
+                    ${pkg.bonus > 0 ? `<p style="color: var(--color-success);">+${pkg.bonus} Bonus Credits!</p>` : ''}
+                    <button class="btn btn--primary" onclick="purchaseCredits(${pkg.credits + pkg.bonus}, ${pkg.price})">Purchase</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function purchaseCredits(credits, price) {
+            if (confirm(`Purchase ${credits} credits for ₹${price}?`)) {
+                currentUser.credits += credits;
+                alert(`Successfully purchased ${credits} credits!`);
+                
+                // Update all credits displays
+                document.querySelectorAll('[id^="creditsDisplay"]').forEach(el => {
+                    el.textContent = `Credits: ${currentUser.credits}`;
+                });
+            }
+        }
+
+        // Utility functions
+        function showStats() {
+            alert('Stats feature: Sessions completed: 0, Total time: 0 hours, Favorite listeners: None (This would show detailed stats in a full implementation)');
+        }
+
+        function showResources() {
+            alert('Educational resources would be displayed here, including articles on mental health, coping strategies, and self-care tips.');
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial user credits for demo
+            currentUser.credits = 500;
+            
+            // Update credits display
+            document.querySelectorAll('[id^="creditsDisplay"]').forEach(el => {
+                el.textContent = `Credits: ${currentUser.credits}`;
+            });
+        });
+    </script>
+</body>
+</html>
